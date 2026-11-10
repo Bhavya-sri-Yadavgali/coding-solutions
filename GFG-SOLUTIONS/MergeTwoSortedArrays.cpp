@@ -1,7 +1,7 @@
 class Solution {
   public:
     void mergeArrays(vector<int>& a, vector<int>& b) {
-        // code here
+        // code h
         int n = a.size();
         int m = b.size();
         int i = n-1 ;
