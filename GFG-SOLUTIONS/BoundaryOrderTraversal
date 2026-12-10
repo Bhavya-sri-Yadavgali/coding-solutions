@@ -1,0 +1,86 @@
+/* Structure of a Binary Tree node
+class Node {
+  public:
+    int data;
+    Node* left, *right;
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+}; */
+
+class Solution {
+  public:
+  bool isLeaf(Node* node) {
+      if (node == nullptr) {
+          return false; // A null pointer is not a leaf node
+      }
+      return (node->left == nullptr && node->right == nullptr);
+  }
+  void addLeft(Node *root,vector<int>& res){
+        
+        Node* curr = root->left ;
+        while(curr){
+            if(!isLeaf(curr)){
+                res.push_back(curr->data) ;
+            }
+            
+            if(curr->left){
+                curr = curr->left ;
+            }else{
+                curr = curr->right ;
+            }
+        }
+  }
+  void addleaves(Node *root,vector<int>& res){
+       if(!root){
+           return ;
+       }
+       
+       if(isLeaf(root)){
+           res.push_back(root->data) ;
+       }
+       
+       addleaves(root->left,res) ;
+       addleaves(root->right,res) ;
+       
+  }
+  void addRight(Node* root,vector<int>& res){
+      vector<int> tmp ;
+      
+      Node* curr = root->right ;
+        while(curr){
+            if(!isLeaf(curr)){
+                tmp.push_back(curr->data) ;
+            }
+            
+            if(curr->right){
+                curr = curr->right ;
+            }else{
+                curr = curr->left ;
+            }
+        }
+        
+        std::reverse(tmp.begin(),tmp.end()) ;
+        
+        for(int i = 0 ; i < tmp.size();i++){
+            res.push_back(tmp[i]) ;
+        }
+  }
+    vector<int> boundaryTraversal(Node *root) {
+        // code here
+        vector<int> res ;
+        if(!root){
+            return res;
+        }
+        res.push_back(root->data) ;
+        if(isLeaf(root)){
+            return res ;
+        }
+        
+        addLeft(root,res);
+        addleaves(root,res);
+        addRight(root,res) ;
+        return res ;
+    }
+};
